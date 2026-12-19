@@ -58,12 +58,22 @@ figure .pair>img:first-child{width:100%;aspect-ratio:3/4;object-fit:cover;object
 figure .sketch{position:absolute;right:12px;top:12px;width:30%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:3px solid var(--cream)}
 figcaption{margin-top:12px;font-weight:600}
 .about{background:var(--peach)}
-.about .wrap,.latest{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about h2{margin-bottom:24px}
-.latest .btn{margin-top:28px}
-.ig{min-width:0}
-.ig .instagram-media{margin:0 auto!important;max-width:400px!important;min-width:300px!important;width:calc(100% - 2px)!important}
-.ig blockquote.instagram-media{background:#fff;border:1px solid var(--line);padding:24px}
+.tag{font-size:22px;font-weight:600;color:var(--deep)}
+.details{margin:24px 0 32px;padding-left:20px}.details li+li{margin-top:6px}
+.carousel{position:relative;max-width:440px;width:100%;justify-self:center}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;padding:0;background:#fff}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:0 0 100%;scroll-snap-align:start}
+.track img{width:100%}
+.nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:rgba(254,244,227,.92);color:var(--ink);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(31,26,23,.2)}
+.nav:disabled{opacity:0;pointer-events:none}
+.prev{left:10px}.next{right:10px}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.dots button{width:24px;height:24px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::before{background:var(--deep)}
 .about p+p{margin-top:18px}
 .list{list-style:none;padding:0;margin-top:32px}
 .list li{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
@@ -77,7 +87,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px}
 dt{opacity:.7}dd{overflow-wrap:anywhere}
 @media (max-width:800px){
  nav a:not(:last-child){display:none}
- .hero,.about .wrap,.latest,footer .wrap{grid-template-columns:1fr;gap:36px}
+ .hero,.split,footer .wrap{grid-template-columns:1fr;gap:36px}
  .hero{padding-top:40px;padding-bottom:56px}
  section{padding:56px 0}
  dl{gap:12px 16px;font-size:16px}
@@ -116,22 +126,51 @@ dt{opacity:.7}dd{overflow-wrap:anywhere}
     <figure><div class="pair"><img src="images/magenta.webp" alt="Magenta festive set with gold brocade" width="1000" height="1518" loading="lazy"><img class="sketch" src="images/magenta-sketch.webp" alt="Design sketch of the magenta festive set" width="600" height="849" loading="lazy"></div><figcaption>Magenta Festive Set</figcaption></figure>
   </div>
 </div></section>
-<section id="about" class="about"><div class="wrap">
+<section id="about" class="about"><div class="wrap split">
   <div>
     <h2>Pankh means wing</h2>
     <p>Pankh is a Gujarati word for wing. We chose it because every outfit we make is designed to make you feel light, confident and ready to fly.</p>
-    <p>Each design starts with a sketch and a conversation about you and your occasion. We then bring it to life with hand embroidery, bandhani and artful drapes, made in your size and to your taste.</p>
-    <p>Swipe through the post to see the story behind our name and our new look.</p>
+    <p>Pankh has always been about freedom, elegance and expression. Now it has a new look: refined, elevated and true to its soul.</p>
+    <p class="tag">Same soul. New wings.</p>
   </div>
-  <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSkYNotDGj-/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DSkYNotDGj-/" target="_blank" rel="noopener">See the story behind the name Pankh on Instagram</a></blockquote></div>
+  <div class="carousel" role="region" aria-roledescription="carousel" aria-label="The new identity of Pankh">
+    <ul class="track">
+      <li><img src="images/name-1.webp" alt="Pankh Designer Studio logo with butterfly and dress form" width="640" height="800" loading="lazy"></li>
+      <li><img src="images/name-2.webp" alt="Every journey begins with a vision. Pankh evolves not just in look, but in purpose. Same soul, new wings. Welcome to the new identity of Pankh." width="640" height="800" loading="lazy"></li>
+      <li><img src="images/name-3.webp" alt="A new chapter begins. Pankh, reimagined. Same soul. New wings." width="640" height="800" loading="lazy"></li>
+      <li><img src="images/name-4.webp" alt="Pankh was always about freedom, elegance and expression. Today it takes a new form, refined, elevated and true to its soul. Presenting the new identity of Pankh." width="640" height="800" loading="lazy"></li>
+      <li><img src="images/name-5.webp" alt="Same soul. New wings." width="640" height="800" loading="lazy"></li>
+    </ul>
+    <button type="button" class="nav prev" aria-label="Previous slide">&#8249;</button>
+    <button type="button" class="nav next" aria-label="Next slide">&#8250;</button>
+    <div class="dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button><button type="button" aria-label="Slide 5"></button></div>
+  </div>
 </div></section>
-<section id="latest"><div class="wrap latest">
+<section id="latest"><div class="wrap split">
   <div>
     <h2>New from the studio</h2>
-    <p class="lead">A royal blue floral saree with a pre-draped silhouette, sheer sleeves, a ruffled back blouse and tassel border.</p>
-    <a class="btn" href="https://instagram.com/pankhstudios" target="_blank" rel="noopener">Follow @pankhstudios</a>
+    <p class="lead">Royal blue floral saree with a modern pre-draped silhouette.</p>
+    <ul class="details">
+      <li>Pre-draped silhouette</li>
+      <li>Sheer sleeves</li>
+      <li>Ruffled back blouse</li>
+      <li>Tassel border detailing</li>
+    </ul>
+    <a class="btn main" href="https://wa.me/917303331271?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20royal%20blue%20floral%20saree" target="_blank" rel="noopener">Ask about this saree</a>
   </div>
-  <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DeOMh7wDA3x/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DeOMh7wDA3x/" target="_blank" rel="noopener">See the royal blue floral saree on Instagram</a></blockquote></div>
+  <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Royal blue floral saree photos">
+    <ul class="track">
+      <li><img src="images/saree-1.webp" alt="Royal blue floral pre-draped saree, front view" width="640" height="853" loading="lazy"></li>
+      <li><img src="images/saree-2.webp" alt="Front view showing the tassel border on the pallu" width="640" height="853" loading="lazy"></li>
+      <li><img src="images/saree-3.webp" alt="Ruffled back blouse with sheer fabric" width="640" height="853" loading="lazy"></li>
+      <li><img src="images/saree-4.webp" alt="Side view of the pre-draped silhouette" width="640" height="853" loading="lazy"></li>
+      <li><img src="images/saree-5.webp" alt="Back view of the blouse and drape" width="640" height="853" loading="lazy"></li>
+      <li><img src="images/saree-6.webp" alt="Full-length front view with sheer sleeves" width="640" height="853" loading="lazy"></li>
+    </ul>
+    <button type="button" class="nav prev" aria-label="Previous slide">&#8249;</button>
+    <button type="button" class="nav next" aria-label="Next slide">&#8250;</button>
+    <div class="dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button><button type="button" aria-label="Slide 5"></button><button type="button" aria-label="Slide 6"></button></div>
+  </div>
 </div></section>
 <section id="services"><div class="wrap">
   <h2>What we make</h2>
@@ -157,6 +196,16 @@ dt{opacity:.7}dd{overflow-wrap:anywhere}
     <dt>Studio</dt><dd>Govardhan Chok, Madhav Park 3, Rajkot, Gujarat 360004</dd>
   </dl>
 </div></footer>
-<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+document.querySelectorAll(".carousel").forEach(c=>{
+  const t=c.querySelector(".track"),n=t.children.length,dots=[...c.querySelectorAll(".dots button")],
+    prev=c.querySelector(".prev"),next=c.querySelector(".next");
+  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
+  const go=i=>t.scrollTo({left:i*t.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  const sync=()=>{const i=cur();dots.forEach((d,j)=>d.setAttribute("aria-current",i===j));prev.disabled=i===0;next.disabled=i===n-1};
+  prev.onclick=()=>go(cur()-1);next.onclick=()=>go(cur()+1);dots.forEach((d,j)=>d.onclick=()=>go(j));
+  t.addEventListener("scroll",()=>requestAnimationFrame(sync),{passive:true});sync();
+});
+</script>
 </body>
 </html>
