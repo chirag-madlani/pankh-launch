@@ -58,7 +58,12 @@ figure .pair>img:first-child{width:100%;aspect-ratio:3/4;object-fit:cover;object
 figure .sketch{position:absolute;right:12px;top:12px;width:30%;aspect-ratio:3/4;object-fit:cover;object-position:top;border:3px solid var(--cream)}
 figcaption{margin-top:12px;font-weight:600}
 .about{background:var(--peach)}
-.about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+.about .wrap,.latest{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{margin-bottom:24px}
+.latest .btn{margin-top:28px}
+.ig{min-width:0}
+.ig .instagram-media{margin:0 auto!important;max-width:400px!important;min-width:300px!important;width:calc(100% - 2px)!important}
+.ig blockquote.instagram-media{background:#fff;border:1px solid var(--line);padding:24px}
 .about p+p{margin-top:18px}
 .list{list-style:none;padding:0;margin-top:32px}
 .list li{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
@@ -72,7 +77,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:14px 28px}
 dt{opacity:.7}dd{overflow-wrap:anywhere}
 @media (max-width:800px){
  nav a:not(:last-child){display:none}
- .hero,.about .wrap,footer .wrap{grid-template-columns:1fr;gap:36px}
+ .hero,.about .wrap,.latest,footer .wrap{grid-template-columns:1fr;gap:36px}
  .hero{padding-top:40px;padding-bottom:56px}
  section{padding:56px 0}
  dl{gap:12px 16px;font-size:16px}
@@ -88,7 +93,7 @@ dt{opacity:.7}dd{overflow-wrap:anywhere}
   <a class="logo" href="#" aria-label="Pankh Designer Studio">
     <img class="fly" src="images/butterfly.webp" alt="" width="36" height="28"><img class="word" src="images/wordmark.webp" alt="" width="105" height="41"><img class="mark" src="images/mark.webp" alt="" width="22" height="55">
   </a>
-  <nav aria-label="Main"><a href="#work">Our work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Our work</a><a href="#about">About</a><a href="#latest">New</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
 <div class="wrap hero">
@@ -112,11 +117,21 @@ dt{opacity:.7}dd{overflow-wrap:anywhere}
   </div>
 </div></section>
 <section id="about" class="about"><div class="wrap">
-  <h2>Pankh means wing</h2>
   <div>
+    <h2>Pankh means wing</h2>
     <p>Pankh is a Gujarati word for wing. We chose it because every outfit we make is designed to make you feel light, confident and ready to fly.</p>
     <p>Each design starts with a sketch and a conversation about you and your occasion. We then bring it to life with hand embroidery, bandhani and artful drapes, made in your size and to your taste.</p>
+    <p>Swipe through the post to see the story behind our name and our new look.</p>
   </div>
+  <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSkYNotDGj-/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DSkYNotDGj-/" target="_blank" rel="noopener">See the story behind the name Pankh on Instagram</a></blockquote></div>
+</div></section>
+<section id="latest"><div class="wrap latest">
+  <div>
+    <h2>New from the studio</h2>
+    <p class="lead">A royal blue floral saree with a pre-draped silhouette, sheer sleeves, a ruffled back blouse and tassel border.</p>
+    <a class="btn" href="https://instagram.com/pankhstudios" target="_blank" rel="noopener">Follow @pankhstudios</a>
+  </div>
+  <div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DeOMh7wDA3x/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DeOMh7wDA3x/" target="_blank" rel="noopener">See the royal blue floral saree on Instagram</a></blockquote></div>
 </div></section>
 <section id="services"><div class="wrap">
   <h2>What we make</h2>
@@ -142,5 +157,6 @@ dt{opacity:.7}dd{overflow-wrap:anywhere}
     <dt>Studio</dt><dd>Govardhan Chok, Madhav Park 3, Rajkot, Gujarat 360004</dd>
   </dl>
 </div></footer>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
